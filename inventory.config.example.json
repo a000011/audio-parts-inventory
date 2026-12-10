@@ -1,0 +1,10 @@
+{
+  "storage": {
+    "driver": "sqlite",
+    "path": "data/inventory.db"
+  },
+  "defaults": {
+    "currency": "RUB",
+    "unit": "шт"
+  }
+}

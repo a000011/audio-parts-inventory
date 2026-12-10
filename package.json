@@ -1,0 +1,14 @@
+{
+  "name": "audio-parts-inventory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP-сервер: личная база радиодеталей и аудио-компонентов",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node test/smoke.mjs"
+  }
+}
