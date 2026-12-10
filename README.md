@@ -135,22 +135,35 @@ free = остаток − сумма planned/installed по активным п�
 ## Подключение к DSH
 
 Запись в профиль (`~/.dsh/profiles/desktop/cordis.patch.yml`), `serverName: parts` —
-инструменты появятся как `mcp__parts__add_parts` и т.д.:
+инструменты появятся как `mcp__parts__add_parts` и т.д.
+
+Важно: слой патчей правит только **существующие** строки дерева. Новая строка
+добавляется через `insert:` — иначе загрузчик напишет `patch: entry "..." not found`
+и молча пропустит её (профиль загрузится, MCP просто не появится):
 
 ```yaml
-- id: mcp-audio-parts
-  name: '@deepseek-ai/dsh-mcp-client'
-  config:
-    serverName: parts
-    transport: stdio
-    command: 'C:\Program Files\nodejs\node.exe'
-    args:
-      - 'C:\path\to\audio-inventory\src\server.mjs'
-    cwd: 'C:\path\to\audio-inventory'
-    toolCallTimeoutMs: 30000
+- insert:
+    - id: mcp-audio-parts
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: parts
+        transport: stdio
+        command: 'C:\Program Files\nodejs\node.exe'
+        args:
+          - 'C:\path\to\audio-inventory\src\server.mjs'
+        cwd: 'C:\path\to\audio-inventory'
+        toolCallTimeoutMs: 30000
 ```
 
-После правки профиля нужен перезапуск приложения (или перезагрузка профиля).
+Проверить состав профиля без запуска приложения (копия профиля, потому что `desktop`
+управляется приложением):
+
+```powershell
+copy "$env:USERPROFILE\.dsh\profiles\desktop" "$env:USERPROFILE\.dsh\profiles\diag" -Recurse
+dsh --profile diag --dump-config
+```
+
+После правки профиля нужен перезапуск приложения (горячей перезагрузки профиля нет).
 Проверка, что сервер живой, без DSH:
 
 ```powershell
